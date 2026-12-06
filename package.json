@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "android": "bash android/build-apk.sh \"Нотограф\" ru.notograf.app \"#0c1120\""
+    "android": "bash android/build-apk.sh \"Нотограф\" ru.notograf.app \"#0c1120\" lumen-notograf"
   },
   "dependencies": {
     "@hookform/resolvers": "3.10.0",
