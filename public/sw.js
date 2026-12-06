@@ -1,0 +1,8 @@
+const CACHE='notograph-v1';
+self.addEventListener('message',event=>{if(event.data?.type!=='CACHE_ASSETS'||!Array.isArray(event.data.urls))return;const urls=event.data.urls.filter(value=>{try{const u=new URL(value);return u.origin===self.location.origin&&u.pathname.startsWith('/_next/static/');}catch{return false;}});event.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(urls.map(url=>c.add(url)))));});
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/','/icons/icon-192.png','/icons/icon-512.png','/manifest.webmanifest'])));self.skipWaiting();});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',event=>{const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/')||req.headers.has('range'))return;
+ if(req.mode==='navigate'){event.respondWith(fetch(req).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put('/',copy));}return r;}).catch(()=>caches.match('/').then(r=>r||new Response('Откройте Нотограф с подключением к сети один раз.',{headers:{'Content-Type':'text/plain; charset=utf-8'}}))));return;}
+ if(u.pathname.startsWith('/_next/static/')||u.pathname.startsWith('/icons/')||u.pathname==='/manifest.webmanifest'){event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(req,copy));}return r;})));}
+});

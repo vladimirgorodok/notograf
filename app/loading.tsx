@@ -1,0 +1,2 @@
+import { Clef } from '@/components/clef';
+export default function Loading(){return <div className="flex min-h-dvh flex-col items-center justify-center gap-5 bg-[#0c1120] text-white"><span className="flex h-24 w-24 items-center justify-center rounded-full bg-[#8e72f5] text-7xl"><Clef className="h-16 w-12"/></span><p className="text-3xl font-semibold tracking-tight">Нотограф</p><p className="text-sm text-slate-400">Ваша музыка. Ближе.</p><span aria-label="Загрузка" className="mt-4 h-5 w-5 animate-spin rounded-full border-2 border-violet-300 border-t-transparent"/></div>;}
