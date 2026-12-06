@@ -1,11 +1,22 @@
 # Нотограф — музыка начинается с текста
 
+[![Build APK](https://github.com/vladimirgorodok/notograf/actions/workflows/build-apk.yml/badge.svg)](https://github.com/vladimirgorodok/notograf/actions/workflows/build-apk.yml)
+
 Поиск музыкальных записей в открытых архивах Internet Archive по тексту.
 
 ## Что это
 
 Автономное приложение без привязки к внешним платформам и аккаунтам.
 Android-сборка (Capacitor) включает интерфейс внутрь APK.
+
+## Установка (Android)
+
+Готовый APK — на странице релиза:
+
+**[Скачать Нотограф APK](https://github.com/vladimirgorodok/notograf/releases/latest/download/notograf.apk)** · [все релизы](https://github.com/vladimirgorodok/notograf/releases)
+
+APK собирается автоматически в GitHub Actions при каждом изменении
+(workflow `build-apk.yml`) и прикладывается к релизу по тегу `v*`.
 
 ## Возможности
 
